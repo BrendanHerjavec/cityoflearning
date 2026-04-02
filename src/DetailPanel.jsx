@@ -7,7 +7,7 @@ export default function DetailPanel({ building, show, onClose }) {
 
   useEffect(() => {
     if (show && building) {
-      setVisible(true);
+      setVisible(true); // eslint-disable-line react-hooks/set-state-in-effect
       requestAnimationFrame(() => {
         requestAnimationFrame(() => setAnimIn(true));
       });

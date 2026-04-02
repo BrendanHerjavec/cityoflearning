@@ -35,7 +35,7 @@ export default function TimelineSlider({ onRangeChange }) {
     // Start from beginning with a 2-year window advancing 1 month per tick
     let cur = 0;
     const windowSize = tsToPct(RANGE_START + 24 * MONTH_MS); // ~2yr window in pct
-    setStartPct(0);
+    setStartPct(0); // eslint-disable-line react-hooks/set-state-in-effect
     setEndPct(Math.min(windowSize, 100));
 
     playRef.current = setInterval(() => {

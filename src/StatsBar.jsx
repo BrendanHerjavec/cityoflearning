@@ -20,19 +20,17 @@ function useAnimatedNumber(target, duration = 600) {
       if (progress < 1) requestAnimationFrame(animate);
     };
     requestAnimationFrame(animate);
-  }, [target]);
+  }, [target, display, duration]);
 
   return display;
 }
 
 function DonutChart({ data, size = 48 }) {
   const total = data.reduce((s, d) => s + d.value, 0);
-  if (total === 0) return null;
-
-  let cumAngle = -Math.PI / 2;
   const canvasRef = useRef(null);
 
   useEffect(() => {
+    if (total === 0) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -63,6 +61,7 @@ function DonutChart({ data, size = 48 }) {
     ctx.fillText(total, cx, cy);
   }, [data, total, size]);
 
+  if (total === 0) return null;
   return <canvas ref={canvasRef} style={{ width: size, height: size }} />;
 }
 

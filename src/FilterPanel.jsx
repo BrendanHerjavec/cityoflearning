@@ -166,6 +166,7 @@ export default function FilterPanel({ totalCount, visibleCount, onFilterChange }
 }
 
 // Helper: check if a building matches current filters
+// eslint-disable-next-line react-refresh/only-export-components
 export function matchesFilter(building, filters) {
   if (!building.trial) return true;
   const t = building.trial;

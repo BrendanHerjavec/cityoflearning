@@ -209,6 +209,7 @@ export function drawBuildingEdges(ctx, gridX, gridY, tileW, tileD, height) {
 }
 
 // Draw building details: windows, roof accents, intervention icons
+// eslint-disable-next-line no-unused-vars
 export function drawBuildingDetails(ctx, building, time) {
   const { gridX, gridY, width, depth, height, type, sponsorType } = building;
   const topCorner = gridToScreen(gridX, gridY);

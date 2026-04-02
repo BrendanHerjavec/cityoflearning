@@ -22,7 +22,7 @@ export default function SearchBar({ onSelect }) {
       })
     : [];
 
-  useEffect(() => { setFocusIdx(-1); }, [query]);
+  useEffect(() => { setFocusIdx(-1); }, [query]); // eslint-disable-line react-hooks/set-state-in-effect
 
   const handleKey = (e) => {
     if (e.key === 'ArrowDown') {

@@ -149,7 +149,7 @@ export default function IsometricCity() {
   }, []);
 
   // Store stable ref for use in render loop
-  enterBuildingRef.current = enterBuilding;
+  useEffect(() => { enterBuildingRef.current = enterBuilding; }, [enterBuilding]);
 
   const exitBuilding = useCallback(() => {
     const s = stateRef.current;
